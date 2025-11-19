@@ -245,8 +245,6 @@ def train_model_on_data(model_name: str, X_train: np.ndarray, X_test: np.ndarray
     return accuracy, error
 
 
-def matrix_multiplication(size:int) -> None:
-    """"""
 def compare_execution() -> Tuple[float, float]:
     """
     Compare execution time of sequential vs parallel processing for training models on a synthetic dataset.
@@ -257,10 +255,32 @@ def compare_execution() -> Tuple[float, float]:
     sequential_time = 0
     parallel_time = 0
     matrix_sizes = [310, 210, 400, 160]
-    ##CODE FOR STUDENTS
+    
+    def multiplicacion_todos_sizes(sizes:list[int]) -> None:
+        for size in sizes:
+            A = np.random.rand(size, size)  # usamos np.random.rand(m, n) que devuelve una matriz de tamaño m x n xon numeros reales aleatorios entre 0 y 1 (distribucion uniforme)
+            B = np.random.rand(size, size)
+            np.dot(A, B)    # np.dot calcula directamente el producto matricial
 
+    # Ejecucion secuencial
+    start_seq = time.time()
+    multiplicacion_todos_sizes(matrix_sizes)    
+    sequential_time = time.time() - start_seq
 
+    # Ejecucion en paralelo con 2 procesos
+    sizes_p1 = [160, 210, 310]      # matrices pequeñas/medianas
+    sizes_p2 = [400]                # matrix grande
+    
+    start_par = time.time()
+    p1 = mp.Process(target=multiplicacion_todos_sizes, args=(sizes_p1,))
+    p2 = mp.Process(target=multiplicacion_todos_sizes, args=(sizes_p2,))
+    
+    p1.start()
+    p2.start()
 
-    # END CODE FOR STUDENTS
+    p1.join()
+    p2.join()
+    
+    parallel_time = time.time() - start_par
 
     return sequential_time, parallel_time
