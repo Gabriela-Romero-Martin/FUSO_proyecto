@@ -27,7 +27,7 @@ def lectura_fichero(f) -> tuple[int, int, int, int, int]:
         linea = linea.strip().split('\t')   # Separamos las columnas. 
         usuarios.add(linea[0])
         lugares.add(linea[4])
-        filas.add(linea)
+        filas.add(str(linea))
         if '2010-07' in linea[1]: 
             n_filas_07 += 1
         if '2010-08' in linea[1]: 
